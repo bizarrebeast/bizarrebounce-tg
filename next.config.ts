@@ -30,6 +30,12 @@ const nextConfig: NextConfig = {
           has: [{ type: 'host', value: 'tictactoe-tg.bizarrebeasts.io' }],
           destination: '/tictactoe.html',
         },
+        // snowbodysperfect-tg.bizarrebeasts.io → Snowbody's Perfect at root
+        {
+          source: '/',
+          has: [{ type: 'host', value: 'snowbodysperfect-tg.bizarrebeasts.io' }],
+          destination: '/snowbodysperfect.html',
+        },
         // memorygame-tg.bizarrebeasts.io → Memory Game. Served from the
         // /memorygame/ folder (it has a sibling assets/ dir). URL stays at root
         // (rewrite, not redirect) so Telegram initData survives; the second rule
@@ -49,6 +55,7 @@ const nextConfig: NextConfig = {
         // Path-based access still works on any domain
         { source: '/treasurequest', destination: '/treasurequest.html' },
         { source: '/tictactoe', destination: '/tictactoe.html' },
+        { source: '/snowbodysperfect', destination: '/snowbodysperfect.html' },
       ],
       afterFiles: [],
       fallback: [],
