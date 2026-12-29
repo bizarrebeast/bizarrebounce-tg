@@ -16,6 +16,7 @@ const PUBLIC_ORIGIN = 'https://bizarrebounce-tg.bizarrebeasts.io';
 // /start picks one of these at random — keeps the welcome fresh, surfaces each
 // game as you ship more. Drop a new GIF into public/ and add the URL here.
 const START_GIFS = [
+  `${PUBLIC_ORIGIN}/snowbodysperfect-bizarrebeasts.gif`,
   `${PUBLIC_ORIGIN}/bizarrebounce-bizarrebeasts.gif`,
   `${PUBLIC_ORIGIN}/treasurequest-bizarrebeasts-loop.gif`,
   `${PUBLIC_ORIGIN}/tictactoe-bizarrebeasts.gif`,
@@ -26,6 +27,7 @@ const pickStartGif = () => START_GIFS[Math.floor(Math.random() * START_GIFS.leng
 // Games available under @BizarreBeastsBot. Add a new entry when you register
 // another Mini App with BotFather and want it in the /start menu.
 const GAMES = [
+  { short: 'snowbodysperfect', label: '⛄ Snowbody’s Perfect' },
   { short: 'bbbounce', label: '🎮 Bizarre Bounce' },
   { short: 'treasurequest', label: '⛏️ Treasure Quest' },
   { short: 'tictactoe', label: '⭕ TicTacToe' },
@@ -62,12 +64,13 @@ async function sendAnimation(chat_id: number, animationUrl: string, caption: str
 const WELCOME = [
   '🎮 <b>Welcome to BizarreBeasts!</b>',
   '',
-  'Three games live on Telegram. Pick one 👇',
+  'Five games live on Telegram. Pick one 👇',
   '',
-  '• <b>Bizarre Bounce</b> — tap to fly, dodge pipes, go BIZARRE',
-  '• <b>Treasure Quest</b> — retro climber, dodge enemies, collect treasure',
-  '• <b>TicTacToe</b> — claim the board against BizarreBeasts',
-  '• <b>Memory Game</b> — match the BizarreBeasts, beat the clock',
+  '• <b>Snowbody’s Perfect</b>: drop their bodies, then their heads, before they get away',
+  '• <b>Bizarre Bounce</b>: tap to fly, dodge pipes, go BIZARRE',
+  '• <b>Treasure Quest</b>: retro climber, dodge enemies, collect treasure',
+  '• <b>TicTacToe</b>: claim the board against BizarreBeasts',
+  '• <b>Memory Game</b>: match the BizarreBeasts, beat the clock',
 ].join('\n');
 
 export async function POST(req: NextRequest) {
